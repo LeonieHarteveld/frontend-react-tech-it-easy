@@ -1,8 +1,9 @@
 import './App.css';
-import {inventory} from "./constants/inventory.js";
+import {inventory, bestSellingTv} from "./constants/inventory.js";
 import {amountSellingTv} from "./helpers/amountSoldTv.js";
 import {originalStock} from "./helpers/originalStock.js";
 import {currentStock} from "./helpers/currentStock.js";
+import {infoTopSelling, priceTopSelling} from "./helpers/topSellingTv.js";
 
 function App() {
     const totalSold = amountSellingTv(inventory);
@@ -26,6 +27,11 @@ function App() {
                 <span>{availableStock}</span>
             </article>
             </div>
+            <h2>Best verkochte tv</h2>
+            <article>
+                <h3>{infoTopSelling(bestSellingTv)}</h3>
+                <p>{priceTopSelling(bestSellingTv)}</p>
+            </article>
         </div>
 )
 }
