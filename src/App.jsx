@@ -1,5 +1,5 @@
 import './App.css';
-import {inventory, bestSellingTv} from "./constants/inventory.js";
+import {inventory, bestSellingTv, bestSellingTv as tv} from "./constants/inventory.js";
 import {amountSellingTv} from "./helpers/amountSoldTv.js";
 import {originalStock} from "./helpers/originalStock.js";
 import {currentStock} from "./helpers/currentStock.js";
@@ -39,7 +39,7 @@ function App() {
 
             <h2>Best verkochte tv</h2>
             <div className="top-selling">
-                {/*<div>{getImage(bestSellingTv)}</div>*/}
+
                 <div className="top-selling-img"><img src="https://image.coolblue.nl/max/500x500/products/1786196"
                                                       alt="Samsung tv"/></div>
                 <article>
@@ -72,13 +72,33 @@ function App() {
                 </article>
 
             </div>
-            <button type="button" onClick={buttonClicked}>Meest verkocht eerst</button>
-            <button type="button" onClick={buttonClicked}>Goedkoopste eerst</button>
-            <button type="button" onClick={buttonClicked}>Meest geschikt voor sport eerst</button>
+            <>
+                <h2>Alle tvs</h2>
+                <button type="button" onClick={buttonClicked}>Meest verkocht eerst</button>
+                <button type="button" onClick={buttonClicked}>Goedkoopste eerst</button>
+                <button type="button" onClick={buttonClicked}>Meest geschikt voor sport eerst</button>
 
+                <ul>
+                    {inventory.map((tv) => {
+                        return (
+                            <li key={tv.type}>
+                                <h3>{infoTopSelling(tv)}</h3>
+                                <p className="prizes">{priceTopSelling(tv)}</p>
+                                <p className="sizes">{tvSizes(tv)}</p>
 
-        </div>
-    )
-}
+                                <ul className="tv-features">
+                                    {tv.options.map((feature) => (
+                                        <li key={feature.name}>{feature.name}</li>
+                                    ))}
+                                </ul>
+                            </li>
+                        );
+                    })}
+                </ul>
+            </>
 
-export default App;
+                    </div>
+                    )
+                    }
+
+                        export default App;
