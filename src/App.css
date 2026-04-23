@@ -17,6 +17,12 @@ button:last-child {
     margin-right: 0;
 }
 
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
 /*//////////////////THIS IS VERKOOPOVERZICHT///////////////// */
 
 .dashboard-article {
@@ -111,4 +117,5 @@ button:last-child {
 .feature-tv img {
     width: 0.8em;
     height: 0.7em;
+    margin-right: 0.5em;
 }

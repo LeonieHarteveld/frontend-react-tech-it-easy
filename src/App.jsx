@@ -1,5 +1,5 @@
 import './App.css';
-import {inventory, bestSellingTv, bestSellingTv as tv} from "./constants/inventory.js";
+import {inventory, bestSellingTv} from "./constants/inventory.js";
 import {amountSellingTv} from "./helpers/amountSoldTv.js";
 import {originalStock} from "./helpers/originalStock.js";
 import {currentStock} from "./helpers/currentStock.js";
@@ -9,6 +9,7 @@ import check from "./assets/check.png";
 import minus from "./assets/minus.png";
 import showOutcomeInConsole from './constants/oefenbestand.js';
 
+
 // import {getImage} from "./helpers/getImage.js";
 
 function App() {
@@ -16,6 +17,29 @@ function App() {
     const totalStock = originalStock(inventory);
     const availableStock = currentStock(totalStock, totalSold);
     showOutcomeInConsole();
+
+    function sortByPrice() {
+        inventory.sort((a, b) => {
+            return a.price - b.price;
+        });
+
+        console.log('Goedkoopste eerst', inventory);
+    }
+
+    function mostSold () {
+        inventory.sort((a, b) => {
+            return a.sold - b.sold;
+        })
+        console.log('Meest verkocht', inventory);
+    }
+
+    function suitableSport() {
+        inventory.sort((a, b) => {
+            return a.refreshRate - b.refreshRate;
+        })
+        console.log('Meest geschikt voor sport', inventory);
+    }
+
 
     return (
         <div className="inner-container">
@@ -74,9 +98,9 @@ function App() {
             </div>
             <>
                 <h2>Alle tvs</h2>
-                <button type="button" onClick={buttonClicked}>Meest verkocht eerst</button>
-                <button type="button" onClick={buttonClicked}>Goedkoopste eerst</button>
-                <button type="button" onClick={buttonClicked}>Meest geschikt voor sport eerst</button>
+                <button type="button" onClick={mostSold}>Meest verkocht eerst</button>
+                <button type="button" onClick={sortByPrice}>Goedkoopste eerst</button>
+                <button type="button" onClick={suitableSport}>Meest geschikt voor sport eerst</button>
 
                 <ul>
                     {inventory.map((tv) => {
@@ -86,9 +110,16 @@ function App() {
                                 <p className="prizes">{priceTopSelling(tv)}</p>
                                 <p className="sizes">{tvSizes(tv)}</p>
 
-                                <ul className="tv-features">
+                                <ul className="feature-tv">
                                     {tv.options.map((feature) => (
-                                        <li key={feature.name}>{feature.name}</li>
+                                        <li key={feature.name}>
+                                            {feature.applicable ? (
+                                                <img src={check} alt="" />
+                                            ) : (
+                                                <img src={minus} alt="" />
+                                            )}
+                                            {feature.name}
+                                        </li>
                                     ))}
                                 </ul>
                             </li>
