@@ -4,7 +4,6 @@ import {amountSellingTv} from "./helpers/amountSoldTv.js";
 import {originalStock} from "./helpers/originalStock.js";
 import {currentStock} from "./helpers/currentStock.js";
 import {infoTopSelling, priceTopSelling, tvSizes} from "./helpers/topSellingTv.js";
-import {buttonClicked} from "./helpers/buttonClicked.js"
 import check from "./assets/check.png";
 import minus from "./assets/minus.png";
 import showOutcomeInConsole from './constants/oefenbestand.js';
@@ -26,7 +25,7 @@ function App() {
         console.log('Goedkoopste eerst', inventory);
     }
 
-    function mostSold () {
+    function mostSold() {
         inventory.sort((a, b) => {
             return a.sold - b.sold;
         })
@@ -42,7 +41,7 @@ function App() {
 
 
     return (
-        <div className="inner-container">
+        <main className="inner-container">
 
             <h1>Tech it easy dashboard</h1>
             <h2>Verkoopoverzicht</h2>
@@ -114,9 +113,9 @@ function App() {
                                     {tv.options.map((feature) => (
                                         <li key={feature.name}>
                                             {feature.applicable ? (
-                                                <img src={check} alt="" />
+                                                <img src={check} alt=""/>
                                             ) : (
-                                                <img src={minus} alt="" />
+                                                <img src={minus} alt=""/>
                                             )}
                                             {feature.name}
                                         </li>
@@ -128,8 +127,8 @@ function App() {
                 </ul>
             </>
 
-                    </div>
-                    )
-                    }
+        </main>
+    )
+}
 
-                        export default App;
+export default App;
