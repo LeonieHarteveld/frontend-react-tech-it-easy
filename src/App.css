@@ -1,0 +1,121 @@
+/*//////////////////MAIN///////////////// */
+.inner-container {
+    margin: 50px;
+    font-size: 1.5em;
+}
+
+h1 {
+    font-weight: bold;
+}
+
+button {
+    font-size: 0.7em;
+    margin: 50px 10px 0 0;
+}
+
+button:last-child {
+    margin-right: 0;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/*//////////////////THIS IS VERKOOPOVERZICHT///////////////// */
+
+.dashboard-article {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 1rem;
+}
+
+.dashboard-article article {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.5em 2em;
+    border-radius: 5px;
+    border: solid 2px
+}
+
+.sold {
+    background-color: #EFFBF8;
+    color: #39A496;
+    border-color: #39A496;
+}
+
+.dashboard-article span {
+    font-size: 1.5em;
+    margin-top: 1em;
+}
+
+.original-stock {
+    background-color: #F1F5F8;
+    color: #558DA2;
+    border-color: #558DA2;
+}
+
+.current-stock {
+    background-color: #FEEFEC;
+    color: #E3512C;
+    border-color: #E3512C;
+}
+
+
+/*//////////////////THIS IS BEST VERKOCHT///////////////// */
+.top-selling {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 2em;
+
+    background-color: #EDECED;
+    border: 2px dashed black;
+    border-radius: 5px;
+
+    padding: 3em;
+}
+
+.top-selling img {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+}
+
+.top-selling-img {
+    max-width: 30%;
+}
+
+.prizes {
+    font-size: 1.5em; }
+
+.sizes {
+    font-size: 0.7em;
+}
+
+.tv-features {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5em;
+}
+
+.feature-tv  {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    font-size: 0.7em;
+    gap: 0.5em;
+
+}
+
+.feature-tv img {
+    width: 0.8em;
+    height: 0.7em;
+    margin-right: 0.5em;
+}
